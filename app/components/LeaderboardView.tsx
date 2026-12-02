@@ -26,7 +26,7 @@ export default function LeaderboardView({ onBack }: LeaderboardViewProps) {
         <div className="flex items-center gap-4 min-w-0">
           <button 
             onClick={() => { onBack(); }}
-            className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-secondary/80 transition-colors font-bold bg-white dark:bg-secondary border border-border/70 shadow-sm"
+            className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-secondary/80 transition-colors font-bold bg-white dark:bg-secondary border border-black/15 dark:border-border/70 shadow-md"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="-ml-0.5"><path d="m15 18-6-6 6-6"/></svg>
           </button>

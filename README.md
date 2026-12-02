@@ -28,6 +28,24 @@ Het doel is simpel: ontmasker de **Mister White** voordat hij het geheime woord 
 
 Na het vaak spelen van het spel 'Undercover' met familie en vrienden kende ik uiteindelijk alle woorden/woordenparen. Dit maakte het spel een stuk minder leuk. Vervolgens was er de optie om te betalen voor extra woordenparen. Daarom heb ik een eigen versie gemaakt die gratis is en een onbeperkt aantal woordenparen bevat. De woorden zijn niet letterlijk “onbeperkt”, maar met meer dan 1000+ woordenparen is de kans zeer klein dat je hetzelfde woordenpaar meerdere keren krijgt.
 
+##  Advertenties & "zonder advertenties"
+
+Meneer Wit is gratis te spelen. Na elk spel (bij *Opnieuw spelen* of *Terug naar start*)
+toont de site een advertentie via **Google AdSense H5 Games Ads** (`lib/ads.ts`).
+Voor eenmalig **€1,99** (Stripe Checkout, o.a. iDEAL) speel je zonder advertenties
+(`/premium`). Na betaling krijgt de koper een **herstelcode** (ook op het Stripe-betaalbewijs)
+waarmee de aankoop in een andere browser kan worden teruggezet.
+
+Omgevingsvariabelen (Vercel):
+
+| Variabele | Waarvoor |
+| --- | --- |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher ID, bijv. `ca-pub-123…` (ook gebruikt voor `ads.txt`) |
+| `NEXT_PUBLIC_ADSENSE_TEST` | `1` = Google's testadvertenties |
+| `ADMOB_PUBLISHER_ID` | AdMob publisher ID voor `app-ads.txt` (`pub-123…`) |
+| `STRIPE_SECRET_KEY` | Stripe secret key; zonder deze staat de koopknop op "Binnenkort beschikbaar" |
+| `PREMIUM_TOKEN_SECRET` | (optioneel) eigen sleutel voor het ondertekenen van aankoopbewijzen |
+
 ##  Technologieën
 
 Dit project is gebouwd met de nieuwste webtechnologieën voor snelheid en gebruiksgemak:
@@ -37,6 +55,8 @@ Dit project is gebouwd met de nieuwste webtechnologieën voor snelheid en gebrui
 *   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 *   **Icons**: [Lucide React](https://lucide.dev/)
 *   **Taal**: TypeScript
+*   **Betalingen**: [Stripe](https://stripe.com/) Checkout
+*   **Advertenties**: Google AdSense (H5 Games Ads)
 
 ##  Installatie & Lokaal Draaien
 

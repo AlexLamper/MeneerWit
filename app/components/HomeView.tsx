@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Link from "next/link";
+import { useIsPremium } from "@/lib/premium";
 import RulesModal from "./RulesModal";
 import SettingsModal from "./SettingsModal";
 import ExplanationModal from "./ExplanationModal";
@@ -19,6 +21,7 @@ export default function HomeView({ onStartSetup, onShowLeaderboard, settings, on
   const [showRules, setShowRules] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showExplanation, setShowExplanation] = useState(false);
+  const premium = useIsPremium();
 
   return (
     <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-fade-in">
@@ -36,7 +39,7 @@ export default function HomeView({ onStartSetup, onShowLeaderboard, settings, on
         <p className="text-sm sm:text-base text-muted-foreground font-medium tracking-wide">De gratis Nederlandse versie van Undercover & Mister White - met onbeperkte woorden.</p>
         <div className="flex items-center gap-2 justify-center mt-3 flex-wrap">
           {[
-            { icon: "✦", label: "100% Gratis" },
+            { icon: "✦", label: premium ? "Zonder advertenties" : "Gratis te spelen" },
             { icon: "👥", label: "3-20 spelers" },
             { icon: "📱", label: "iOS app" },
           ].map(({ icon, label }) => (
@@ -78,6 +81,16 @@ export default function HomeView({ onStartSetup, onShowLeaderboard, settings, on
             <span className="text-base font-bold">App Store</span>
           </span>
         </a>
+
+        {!premium && (
+          <Link
+            href="/premium"
+            onClick={() => playSound('click')}
+            className="mt-4 text-xs font-semibold text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+          >
+            Speel zonder advertenties - eenmalig €1,99
+          </Link>
+        )}
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 p-4 sm:p-6 bg-background/80 backdrop-blur-2xl border-t border-border/40 flex justify-around items-center z-10 shadow-[0_-8px_30px_rgba(0,0,0,0.06)]">

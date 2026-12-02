@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/theme-provider";
 import Script from "next/script";
+import { AdsLoader } from "./components/AdsLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: "Meneer Wit | Gratis Online Undercover Spel (Nederlands)",
-  description: "Speel gratis het populaire gezelschapsspel Meneer Wit (Undercover) online! Raad wie de bedrieger is in dit spannende woordspel. Geen app download nodig, direct spelen in je browser met duizenden Nederlandse woorden.",
+  description: "Speel gratis het populaire gezelschapsspel Meneer Wit (Undercover) online! Raad wie de bedrieger is in dit spannende woordspel. Gratis te spelen, geen app download nodig: direct spelen in je browser met duizenden Nederlandse woorden.",
   applicationName: "Meneer Wit",
   authors: [{ name: "Meneer Wit Team" }],
   keywords: [
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Meneer Wit - Het Gratis Online Undercover Spel",
-    description: "Speel nu gratis Mister White / Undercover met je vrienden! Ontmasker de bedrieger voordat het te laat is. 100% gratis en geen download nodig.",
+    description: "Speel nu gratis Mister White / Undercover met je vrienden! Ontmasker de bedrieger voordat het te laat is. Gratis te spelen en geen download nodig.",
     url: "https://www.meneerwit.com",
     siteName: "Meneer Wit",
     locale: "nl_NL",
@@ -126,6 +127,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <AdsLoader />
         </ThemeProvider>
       </body>
     </html>

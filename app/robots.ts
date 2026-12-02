@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/private/',
+      disallow: ['/private/', '/premium/succes', '/api/'],
     },
     sitemap: 'https://www.meneerwit.com/sitemap.xml',
   };

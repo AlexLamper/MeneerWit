@@ -1,5 +1,8 @@
 import { GameState } from "@/lib/gameLogic";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { showAfterGameAd } from "@/lib/ads";
+import { useIsPremium } from "@/lib/premium";
 import confetti from "canvas-confetti";
 import { ChevronRight } from "lucide-react";
 import { PlayerAvatar, RoleBadge } from "./GameBits";
@@ -12,6 +15,19 @@ interface EndGameProps {
 }
 
 export default function EndGame({ gameState, onRestart, onHome }: EndGameProps) {
+  const premium = useIsPremium();
+  const [busy, setBusy] = useState(false);
+
+  // Before the players can continue, show the after-game ad (skipped for
+  // "zonder advertenties" buyers and when no ad is available).
+  const continueWith = async (action: () => void) => {
+    if (busy) return;
+    setBusy(true);
+    if (!premium) await showAfterGameAd();
+    setBusy(false);
+    action();
+  };
+
   useEffect(() => {
     if (gameState?.winner) {
       const duration = 3 * 1000;
@@ -71,18 +87,28 @@ export default function EndGame({ gameState, onRestart, onHome }: EndGameProps) 
 
       <div className="flex flex-col gap-4 w-full max-w-xs">
         <button 
-          onClick={onRestart}
+          onClick={() => continueWith(onRestart)}
+          disabled={busy}
           className="w-full py-5 btn-game rounded-2xl font-bold text-xl flex items-center justify-center gap-2"
         >
           Opnieuw spelen
           <ChevronRight className="w-5 h-5" />
         </button>
         <button 
-          onClick={onHome}
+          onClick={() => continueWith(onHome)}
+          disabled={busy}
           className="w-full py-4 btn-game-secondary rounded-2xl font-bold text-lg"
         >
           Terug naar start
         </button>
+        {!premium && (
+          <Link
+            href="/premium"
+            className="text-xs font-semibold text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+          >
+            Geen advertenties meer? Eenmalig €1,99
+          </Link>
+        )}
       </div>
     </div>
   );

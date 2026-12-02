@@ -355,7 +355,7 @@ export default function Home() {
         {view !== "home" && view !== "setup" && view !== "end-game" && view !== "leaderboard" && (
           <button 
             onClick={handleQuitGame}
-            className="w-10 h-10 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center font-bold hover:bg-destructive/20 hover:text-destructive transition-colors shadow-md"
+            className="w-10 h-10 text-secondary-foreground rounded-full flex items-center justify-center font-bold hover:bg-destructive/20 hover:text-destructive transition-colors shadow-md bg-white dark:bg-secondary border border-border/70"
             title="Stop Spel"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">

@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/lib/gameData";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, MoveHorizontal } from "lucide-react";
 
 interface SetupViewProps {
   playerCount: number;
@@ -48,26 +48,35 @@ export default function SetupView({
       <div className="flex items-center mb-4 sm:mb-6 gap-4">
         <button 
           onClick={onBack} 
-          className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-secondary rounded-full hover:bg-secondary/80 transition-colors font-bold"
+          className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full hover:bg-secondary/80 transition-colors font-bold bg-white dark:bg-secondary border border-border/70 shadow-sm"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="-ml-0.5"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <h2 className="text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-br from-foreground to-foreground/60">Spelconfiguratie</h2>
       </div>
       
-      <div className="flex-1 overflow-y-auto pr-2 space-y-3 sm:space-y-4">
+      <div className="flex-1 overflow-y-auto space-y-3 sm:space-y-4">
         <div>
           <p className="text-muted-foreground font-bold uppercase tracking-widest text-[10px] mb-1 sm:mb-2">Aantal spelers</p>
           <div className="text-3xl sm:text-4xl font-bold mb-2">{playerCount} spelers</div>
-          <input 
-            type="range" 
-            min="3" 
-            max="20" 
+          <input
+            type="range"
+            min="3"
+            max="20"
             step="1"
-            value={playerCount} 
+            value={playerCount}
             onChange={(e) => setPlayerCount(parseInt(e.target.value))}
+            style={{ ["--fill" as string]: `${((playerCount - 3) / 17) * 100}%` }}
             className="custom-slider"
+            aria-label="Aantal spelers"
           />
+          <div className="flex items-center justify-between text-xs font-bold text-muted-foreground mt-1.5">
+            <span>3</span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <MoveHorizontal className="w-4 h-4" /> Sleep om te kiezen
+            </span>
+            <span>20</span>
+          </div>
         </div>
 
         <div className="space-y-2 sm:space-y-3">

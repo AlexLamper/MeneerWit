@@ -4,7 +4,7 @@ import Link from "next/link";
 import { showAfterGameAd } from "@/lib/ads";
 import { useIsPremium } from "@/lib/premium";
 import confetti from "canvas-confetti";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Ban } from "lucide-react";
 import { PlayerAvatar, RoleBadge } from "./GameBits";
 
 interface EndGameProps {
@@ -14,9 +14,23 @@ interface EndGameProps {
   playSound: (type: 'click' | 'win' | 'lose') => void;
 }
 
+const GAMES_KEY = "meneerwit_games_ended";
+
+/** Counts a finished game; true on game 1, 6, 11, ... (first time, then every 5th). */
+function shouldOfferRemoveAds(): boolean {
+  try {
+    const n = (parseInt(localStorage.getItem(GAMES_KEY) ?? "0", 10) || 0) + 1;
+    localStorage.setItem(GAMES_KEY, String(n));
+    return (n - 1) % 5 === 0;
+  } catch {
+    return false;
+  }
+}
+
 export default function EndGame({ gameState, onRestart, onHome }: EndGameProps) {
   const premium = useIsPremium();
   const [busy, setBusy] = useState(false);
+  const [offer, setOffer] = useState<(() => void) | null>(null);
 
   // Before the players can continue, show the after-game ad (skipped for
   // "zonder advertenties" buyers and when no ad is available).
@@ -25,6 +39,11 @@ export default function EndGame({ gameState, onRestart, onHome }: EndGameProps) 
     setBusy(true);
     if (!premium) await showAfterGameAd();
     setBusy(false);
+    if (!premium && shouldOfferRemoveAds()) {
+      // Pop-up after the ad; the players continue once it is closed.
+      setOffer(() => action);
+      return;
+    }
     action();
   };
 
@@ -110,6 +129,29 @@ export default function EndGame({ gameState, onRestart, onHome }: EndGameProps) 
           </Link>
         )}
       </div>
+
+      {offer && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-md z-50 flex items-center justify-center p-6 animate-fade-in">
+          <div className="w-full max-w-sm bg-card text-card-foreground border border-border rounded-[2rem] shadow-2xl p-6 flex flex-col items-center text-center animate-zoom-in">
+            <div className="w-16 h-16 rounded-full bg-primary/15 text-primary flex items-center justify-center mb-4">
+              <Ban className="w-8 h-8" />
+            </div>
+            <h3 className="text-2xl font-black mb-2">Genoeg van advertenties?</h3>
+            <p className="text-muted-foreground mb-5">
+              Voor maar €1,99 - eenmalig - verdwijnen alle advertenties voor altijd. Geen abonnement.
+            </p>
+            <Link href="/premium" className="w-full py-3.5 btn-game rounded-2xl font-bold text-lg flex items-center justify-center">
+              Verwijder advertenties
+            </Link>
+            <button
+              onClick={() => { const next = offer; setOffer(null); next(); }}
+              className="mt-3 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Misschien later
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

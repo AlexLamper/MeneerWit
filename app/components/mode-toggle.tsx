@@ -9,7 +9,7 @@ export function ModeToggle() {
   return (
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="w-10 h-10 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center hover:bg-secondary/80 transition-colors relative"
+      className="w-10 h-10 rounded-full text-secondary-foreground flex items-center justify-center hover:bg-secondary/80 transition-colors relative bg-white dark:bg-secondary border border-border/70 shadow-sm"
       title="Toggle theme"
     >
       <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />

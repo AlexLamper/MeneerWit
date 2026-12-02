@@ -4,7 +4,7 @@ import { useIsPremium } from "@/lib/premium";
 import RulesModal from "./RulesModal";
 import SettingsModal from "./SettingsModal";
 import ExplanationModal from "./ExplanationModal";
-import { ChevronRight, BookOpen, HelpCircle, Trophy, Settings as SettingsIcon } from "lucide-react";
+import { ChevronRight, ListChecks, Ban, HelpCircle, Trophy, Settings as SettingsIcon } from "lucide-react";
 
 interface HomeViewProps {
   onStartSetup: () => void;
@@ -86,37 +86,44 @@ export default function HomeView({ onStartSetup, onShowLeaderboard, settings, on
           <Link
             href="/premium"
             onClick={() => playSound('click')}
-            className="mt-4 text-xs font-semibold text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+            className="mt-5 w-full flex items-center gap-3 text-left px-3.5 py-3 rounded-2xl border border-primary/35 bg-primary/10 hover:bg-primary/15 hover:scale-[1.02] active:scale-95 transition-all"
           >
-            Speel zonder advertenties - eenmalig €1,99
+            <span className="w-9 h-9 shrink-0 rounded-xl bg-primary text-primary-foreground flex items-center justify-center">
+              <Ban className="w-5 h-5" />
+            </span>
+            <span className="flex-1 leading-tight">
+              <span className="block text-sm font-black">Nooit meer advertenties</span>
+              <span className="block text-xs font-medium text-muted-foreground mt-0.5">Eenmalig €1,99 • geen abonnement</span>
+            </span>
+            <ChevronRight className="w-5 h-5 text-primary shrink-0" />
           </Link>
         )}
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 p-4 sm:p-6 bg-background/80 backdrop-blur-2xl border-t border-border/40 flex justify-around items-center z-10 shadow-[0_-8px_30px_rgba(0,0,0,0.06)]">
         <button onClick={() => { playSound('click'); setShowRules(true); }} className="flex flex-col items-center gap-1 group transition-transform hover:scale-110 active:scale-90">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
-            <BookOpen className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
+            <ListChecks className="w-5 h-5" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground">Regels</span>
         </button>
 
         <button onClick={() => { playSound('click'); setShowExplanation(true); }} className="flex flex-col items-center gap-1 group transition-transform hover:scale-110 active:scale-90">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
             <HelpCircle className="w-5 h-5" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground">Uitleg</span>
         </button>
 
         <button onClick={() => { onShowLeaderboard(); }} className="flex flex-col items-center gap-1 group transition-transform hover:scale-110 active:scale-90">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
             <Trophy className="w-5 h-5" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground">Ranglijst</span>
         </button>
 
         <button onClick={() => { playSound('click'); setShowSettings(true); }} className="flex flex-col items-center gap-1 group transition-transform hover:scale-110 active:scale-90">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm border border-border/60">
             <SettingsIcon className="w-5 h-5" />
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground">Opties</span>

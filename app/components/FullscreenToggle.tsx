@@ -70,7 +70,7 @@ export function FullscreenToggle() {
   return (
     <button
       onClick={toggleFullscreen}
-      className="w-10 h-10 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center hover:bg-secondary/80 transition-colors shadow-md"
+      className="w-10 h-10 text-secondary-foreground rounded-full flex items-center justify-center hover:bg-secondary/80 transition-colors shadow-md bg-white dark:bg-secondary border border-border/70"
       title={isFullscreen ? "Verlaat volledig scherm" : "Volledig scherm"}
     >
       {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}

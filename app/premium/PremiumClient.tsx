@@ -10,6 +10,7 @@ export default function PremiumClient() {
   const [shop, setShop] = useState<boolean | null>(null);
   const [buying, setBuying] = useState(false);
   const [code, setCode] = useState("");
+  const [email, setEmail] = useState("");
   const [restoring, setRestoring] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const savedCode = premium ? getRestoreCode() : null;
@@ -18,11 +19,16 @@ export default function PremiumClient() {
     checkShop().then(setShop);
   }, []);
 
-  const buy = async () => {
+  const buy = async (e: React.FormEvent) => {
+    e.preventDefault();
     setBuying(true);
     setError(null);
     try {
-      const r = await fetch("/api/premium/checkout", { method: "POST" });
+      const r = await fetch("/api/premium/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
       const j = await r.json();
       if (j.url) {
         window.location.href = j.url;
@@ -108,14 +114,30 @@ export default function PremiumClient() {
               ))}
             </ul>
 
-            <button
-              onClick={buy}
-              disabled={buying || shop === false}
-              className="w-full py-5 btn-game rounded-2xl font-bold text-xl flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              {buying && <Loader2 className="w-5 h-5 animate-spin" />}
-              {shop === false ? "Binnenkort beschikbaar" : "Koop voor €1,99"}
-            </button>
+            <form onSubmit={buy}>
+              <label htmlFor="email" className="block text-sm font-bold mb-1">
+                E-mailadres
+              </label>
+              <p className="text-sm text-muted-foreground mb-2">Hier sturen we je betaalbewijs met herstelcode naartoe.</p>
+              <input
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="jij@voorbeeld.nl"
+                className="w-full mb-3 rounded-xl bg-secondary border border-border/60 px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
+              />
+              <button
+                type="submit"
+                disabled={buying || shop === false}
+                className="w-full py-5 btn-game rounded-2xl font-bold text-xl flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                {buying && <Loader2 className="w-5 h-5 animate-spin" />}
+                {shop === false ? "Binnenkort beschikbaar" : "Koop voor €1,99"}
+              </button>
+            </form>
 
             <form onSubmit={restore} className="mt-10 rounded-2xl bg-card border border-border/60 px-5 py-5">
               <h2 className="font-bold mb-1">Al gekocht?</h2>

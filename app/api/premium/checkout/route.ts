@@ -10,6 +10,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Betalen is nog niet beschikbaar." }, { status: 503 });
   }
 
+  // The receipt with the restore code is mailed to this address.
+  const body = (await req.json().catch(() => null)) as { email?: unknown } | null;
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Vul een geldig e-mailadres in." }, { status: 400 });
+  }
+
   const origin = new URL(req.url).origin;
   const restoreCode = newRestoreCode();
   const metadata = { product: PREMIUM_PRODUCT, restore_code: restoreCode };
@@ -18,6 +25,12 @@ export async function POST(req: Request) {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       locale: "nl",
+      // The Stripe account is shared, so show our own name and icon.
+      branding_settings: {
+        display_name: "Meneer Wit",
+        icon: { type: "url", url: "https://www.meneerwit.com/favicon/android-chrome-512x512.png" },
+      },
+      customer_email: email,
       line_items: [
         {
           quantity: 1,
@@ -33,6 +46,10 @@ export async function POST(req: Request) {
       ],
       metadata,
       payment_intent_data: {
+        // Passing receipt_email sends the receipt even though receipts are
+        // switched off for the rest of the Stripe account.
+        receipt_email: email,
+        statement_descriptor_suffix: "MENEERWIT",
         // The description is printed on the Stripe receipt, so the buyer
         // always has their restore code in their mailbox.
         description: `Meneer Wit zonder advertenties - herstelcode ${restoreCode}`,
